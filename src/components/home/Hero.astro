@@ -1,0 +1,44 @@
+---
+import { personal } from "../../data/personal";
+import DownloadResume from "../ui/DownloadResume.svelte";
+
+const { name, role, bio } = personal;
+---
+
+<section
+  id="hero"
+  class="relative fade-in min-h-[80vh] flex items-center justify-center py-16 md:py-20"
+>
+  <div class="relative z-10 mx-auto px-4 w-full">
+    <div
+      class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12"
+    >
+      <!-- Left Side: Text Information -->
+      <div
+        class="w-full md:w-1/2 lg:w-2/5 text-center md:text-left order-2 md:order-1"
+      >
+        <h1 class="text-5xl lg:text-8xl font-bold">{name}</h1>
+        <h2 class="text-xl lg:text-4xl text-accent-blue font-semibold mt-2 mb-4">
+          {role}
+        </h2>
+        <p class="text-gray-300 max-w-md mx-auto md:mx-0">{bio}</p>
+        <div class="mt-8 flex flex-col items-center md:items-start gap-4">
+          <DownloadResume client:visible />
+        </div>
+      </div>
+
+      <!-- Right Side: Image -->
+      <div
+        class="w-full md:w-1/2 lg:w-2/5 flex justify-center order-1 md:order-2"
+      >
+        <div class="flex justify-center">
+          <img
+            src="/images/portrait.png"
+            alt="Mel Garcia Profile"
+            class="w-2/3 sm:w-1/2 md:w-full max-w-sm rounded-full shadow-lg shadow-blue-500/10"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

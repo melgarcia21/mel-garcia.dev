@@ -1,0 +1,45 @@
+---
+/* src/pages/projects/[slug].astro */
+import Layout from "../../layouts/Layout.astro";
+import { projects, type Project } from "../../data/projects";
+// Import the new Svelte component
+import ProjectHeader from "../../components/ui/ProjectHeader.svelte";
+
+
+
+export async function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props as { project: Project };
+---
+
+<Layout title={`${project.title} | Project`}>
+  <article>
+    <!--
+      Render the new component, passing the project data to it.
+      The transition:name is placed on the wrapper div for the Svelte component.
+    -->
+    <div transition:name={`project-card-${project.slug}`}>
+      <ProjectHeader {project} client:visible />
+    </div>
+
+    <!-- The "About" section remains here -->
+    <div class="mt-16">
+      <h2 class="text-3xl font-bold mb-4 text-slate-300">About the Project</h2>
+      <div class="prose prose-invert max-w-none text-gray-300">
+        <p>{project.details}</p>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .prose p {
+    margin-bottom: 1em;
+    line-height: 1.7;
+  }
+</style>
